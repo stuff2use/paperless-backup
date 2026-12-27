@@ -99,3 +99,7 @@ Use the commands from the German section above, as root over SSH. `B` is the bac
     python tests/test_simulated_nas.py
 
 Starts a local SSH server with stand-ins for `sudo` and `docker`. Needs bash.
+
+## Lizenz / License
+
+[MIT](LICENSE)
