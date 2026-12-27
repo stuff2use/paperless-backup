@@ -12,6 +12,8 @@ Bei jedem Push baut GitHub Actions das Programm für Windows, Mac (Apple-Chip un
 
 Die Programme sind nicht signiert. macOS blockiert deshalb den ersten Start: danach unter Systemeinstellungen > Datenschutz & Sicherheit "Dennoch öffnen" wählen.
 
+Unter Windows baut ein Doppelklick auf `build.bat` das Programm lokal und ersetzt die alte `Paperless-Backup.exe`. Dafür muss Python installiert sein.
+
 ### Backup machen
 
 1. In DSM unter Systemsteuerung > Terminal & SNMP den SSH-Dienst aktivieren.
@@ -62,6 +64,8 @@ Diese Schritte sind noch nicht auf einem echten NAS erprobt. Backups der ersten 
 On every push, GitHub Actions builds the program for Windows, Mac (Apple silicon and Intel) and Linux. Open the latest "Build" run under "Actions". The files are at the bottom under "Artifacts" and are deleted after 90 days.
 
 The programs are not signed, so macOS blocks the first start: afterwards choose "Open Anyway" under System Settings > Privacy & Security.
+
+On Windows, double-click `build.bat` to build the program locally and replace the old `Paperless-Backup.exe`. This needs Python.
 
 ### Make a backup
 
