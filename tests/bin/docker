@@ -1,0 +1,29 @@
+#!/bin/bash
+# Stand-in for docker with one Paperless instance in $T. $FAIL selects a failure.
+echo "$*" >> "$T/calls"
+case "$1" in
+    inspect)
+        case "$3" in
+            *State.Running*) echo true ;;
+            *paperless/media*) echo "$T/media" ;;
+            *paperless/data*) echo "$T/data" ;;
+            *config_files*) echo "$T/project/compose.yaml" ;;
+            *image.version*) echo 2.20.15 ;;
+            *) echo sha256:abc ;;
+        esac ;;
+    stop) [ "$FAIL" != stop ] || exit 1 ;;
+    exec)
+        case "$*" in
+            *pg_dump*) [ "$FAIL" != dump ] || exit 1; echo PGDMPxx ;;
+            *pg_restore*) cat > /dev/null; [ "$FAIL" != restore ] || exit 1 ;;
+            *psql*)
+                case "$(cat)" in
+                    *documents_document*)
+                        printf 'originals|%s|2020/Rechnung Füllung.pdf\n' "$(printf one | md5sum | cut -c1-32)"
+                        s="$(printf two | sha256sum | cut -c1-64)"; [ "$FAIL" != sum ] || s=00000000000000000000000000000000
+                        printf 'archive|%s|2020/Rechnung Füllung.pdf\n' "$s" ;;
+                    *) if [ "$FAIL" = count ] && [[ "$*" == *restoretest* ]]; then echo 'a|1'; else echo 'a|2'; fi ;;
+                esac ;;
+        esac ;;
+esac
+exit 0

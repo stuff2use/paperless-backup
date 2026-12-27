@@ -1,0 +1,30 @@
+# Umgebung und Build-Ergebnisse
+.venv/
+__pycache__/
+build/
+dist/
+*.spec
+*.exe
+
+# Backups enthalten alle Dokumente und Passwörter und dürfen nie ins Repository
+*.tar
+*.teil
+*.part
+*.dump
+*.zip
+.env
+env.txt
+compose.yaml
+_sicherung/
+backups/
+media/
+data/
+
+# Laufzeitdateien
+STATUS.txt
+start.log
+.sperre
+.lock
+result.txt
+settings.json
+known_hosts

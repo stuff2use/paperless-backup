@@ -1,0 +1,7 @@
+#!/bin/bash
+# Stand-in for: sudo -k -S -p '' command...
+shift 4
+IFS= read -r p
+[ "$p" = "$FAKE_PASSWORD" ] || { echo "Sorry, try again." >&2; exit 1; }
+[ "$*" = "bash -c id -u" ] && { echo "${FAKE_UID:-0}"; exit 0; }
+exec "$@"
